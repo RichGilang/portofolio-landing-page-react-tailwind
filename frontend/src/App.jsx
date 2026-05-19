@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 
+const contactEmail = 'gilangbaharii1495@gmail.com' // Ganti dengan email kamu
+
 const translations = {
   id: {
     header: {
@@ -50,7 +52,9 @@ const translations = {
       label: 'Siap Berkolaborasi',
       title: 'Kompetitor kamu sudah online. Pertanyaannya — sampai kapan kamu mau menunggu?',
       button: 'Saya Siap — Hubungi Sekarang',
-      description: 'Hubungi saya sekarang. Konsultasi gratis, tanpa basa-basi, langsung ke solusi.'
+      description: 'Hubungi saya sekarang. Konsultasi gratis, tanpa basa-basi, langsung ke solusi.',
+      subject: 'Halo Gilang / Konsultasi Website',
+      body: 'Halo Gilang,\n\nSaya ingin mendiskusikan proyek website saya dan mengatur waktu konsultasi.\n\nTerima kasih,\n'
     },
     footer: '© 2026 Portfolio Web Developer — Website bisnis profesional, modern, dan konversi tinggi.'
   },
@@ -103,7 +107,9 @@ const translations = {
       label: 'Ready to Collaborate',
       title: 'Your competitors are already online. The real question is — how long will you wait?',
       button: 'I’m Ready — Contact Now',
-      description: 'Contact me now. Free consultation, no nonsense, straight to solutions.'
+      description: 'Contact me now. Free consultation, no nonsense, straight to solutions.',
+      subject: 'Hello Gilang / Website Consultation',
+      body: 'Hello Gilang,\n\nI would like to discuss my website project and schedule a consultation.\n\nThank you,\n'
     },
     footer: '© 2026 Portfolio Web Developer — Professional business websites with modern design.'
   }
@@ -162,10 +168,13 @@ function App() {
           </div>
         </header>
 
-        <main className="grid gap-12 pt-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center fade-in-delayed">
-          <section className="space-y-6">
+        <main className="grid gap-12 pt-6 lg:grid-cols-[1fr_1.2fr] lg:items-start fade-in-delayed">
+          <section className="space-y-6 fade-in-delayed">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-semibold text-slate-700 shadow-soft backdrop-blur dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100">
               {t.hero.greeting}</span>
+            <figure className="fade-in-1s">
+              <img src="/gilang.png" alt="Gilang Baharii - Web Developer" className="w-full h-96 rounded-3xl shadow-xl object-cover" />
+            </figure>
             <div className="space-y-4">
               <h2 className="text-4xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-5xl">{t.hero.title}</h2>
               <p className="max-w-xl text-base leading-8 text-slate-600 dark:text-slate-300">{t.hero.description}</p>
@@ -176,7 +185,7 @@ function App() {
             </div>
           </section>
 
-          <section className="space-y-6 rounded-[32px] border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-fuchsia-50 p-8 shadow-soft backdrop-blur dark:border-transparent dark:bg-[radial-gradient(circle_at_top_right,_rgba(14,165,233,0.16),transparent_24%),linear-gradient(180deg,#020617_0%,#08132b_100%)]">
+          <section className="space-y-6 rounded-[32px] border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-fuchsia-50 p-8 shadow-soft backdrop-blur dark:border-transparent dark:bg-[radial-gradient(circle_at_top_right,_rgba(14,165,233,0.16),transparent_24%),linear-gradient(180deg,#020617_0%,#08132b_100%)] fade-in-delayed">
             <div className="space-y-4">
               <p className="text-sm uppercase tracking-[0.3em] text-slate-500 dark:text-slate-400">{t.vision.label}</p>
               <h3 className="text-2xl font-semibold text-slate-950 dark:text-white">{t.vision.title}</h3>
@@ -259,7 +268,7 @@ function App() {
               <p className="text-sm uppercase tracking-[0.35em] text-slate-500 dark:text-sky-300">{t.contact.label}</p>
               <h2 className="text-3xl font-semibold">{t.contact.title}</h2>
             </div>
-            <a href="mailto:your@email.com" className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:shadow-2xl hover:scale-105 dark:text-slate-950">{t.contact.button}</a>
+            <a href={`mailto:${contactEmail}?subject=${encodeURIComponent(t.contact.subject)}&body=${encodeURIComponent(t.contact.body)}`} className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:shadow-2xl hover:scale-105 dark:text-slate-950">{t.contact.button}</a>
           </div>
           <p className="mt-5 max-w-2xl text-slate-600 dark:text-slate-200">{t.contact.description}</p>
         </section>
